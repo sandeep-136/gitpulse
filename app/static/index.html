@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GitPulse - GitHub Profile Analytics</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="hero">
+  <h1>GitPulse</h1>
+  <p class="tagline">Real analytics for any public GitHub profile</p>
+  <form id="search-form" class="search">
+    <input id="username" type="text" inputmode="text" autocomplete="off"
+           placeholder="Enter a GitHub username" aria-label="GitHub username" required>
+    <button type="submit">Analyze</button>
+  </form>
+  <p id="status" class="status" role="status"></p>
+</header>
+
+<main id="report" class="report hidden">
+  <section class="card profile-card">
+    <img id="avatar" alt="Profile avatar" width="72" height="72">
+    <div>
+      <h2 id="display-name"></h2>
+      <a id="profile-link" href="#" target="_blank" rel="noopener" class="muted"></a>
+      <p id="bio" class="muted"></p>
+      <p id="meta" class="muted small"></p>
+    </div>
+  </section>
+
+  <section class="stats-grid" id="stats-grid"></section>
+
+  <section class="card">
+    <h3>Languages <span class="muted small" id="lang-note"></span></h3>
+    <div id="lang-chart"></div>
+  </section>
+
+  <section class="card">
+    <h3>Activity, last 30 days</h3>
+    <div id="activity-chart"></div>
+    <div class="chips" id="activity-chips"></div>
+    <p class="muted small" id="activity-note"></p>
+  </section>
+
+  <section class="card">
+    <h3>Top repositories</h3>
+    <div id="repos"></div>
+  </section>
+</main>
+
+<footer>
+  <p class="muted small">Data: GitHub REST API (public data only). Results cached for 30 minutes. A project by Sandeep Sagar.</p>
+</footer>
+<script src="/static/app.js"></script>
+</body>
+</html>
