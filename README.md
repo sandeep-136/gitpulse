@@ -2,7 +2,7 @@
 
 Real analytics for any public GitHub profile. Enter a username and GitPulse builds a live report from the official GitHub REST API: language mix, top repositories, recent activity, streaks, and account stats.
 
-**Live demo:** https://gitpulse.onrender.com
+**Live demo:** https://gitpulse-mpgw.onrender.com
 
 ## Features
 
