@@ -4,6 +4,9 @@ Real analytics for any public GitHub profile. Enter a username and GitPulse buil
 
 **Live demo:** https://gitpulse-mpgw.onrender.com
 
+
+![GitPulse report on mobile](docs/mobile-report.png)
+
 ## Features
 
 - **Profile summary** - name, bio, avatar, followers, account age
