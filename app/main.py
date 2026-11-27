@@ -1,3 +1,4 @@
+import os
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException
@@ -15,7 +16,11 @@ client = GitHubClient()
 
 @app.get("/api/health")
 def health():
-    return {"status": "ok", "version": "1.0.0"}
+    return {
+        "status": "ok",
+        "version": "1.0.0",
+        "commit": os.environ.get("RENDER_GIT_COMMIT", "local"),
+    }
 
 
 @app.get("/api/analyze/{username}")

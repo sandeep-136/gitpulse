@@ -85,10 +85,12 @@ function renderActivity(activity) {
     svg.appendChild(rect);
     if (i === 0 || i === days.length - 1) {
       const label = document.createElementNS(svgNS, 'text');
-      label.setAttribute('x', (i * bw).toFixed(1));
+      const isLast = i === days.length - 1;
+      label.setAttribute('x', isLast ? W : 0);
       label.setAttribute('y', H + 14);
       label.setAttribute('fill', '#8b949e');
       label.setAttribute('font-size', '11');
+      label.setAttribute('text-anchor', isLast ? 'end' : 'start');
       label.textContent = d.date.slice(5);
       svg.appendChild(label);
     }
@@ -98,8 +100,9 @@ function renderActivity(activity) {
   const chips = document.getElementById('activity-chips');
   chips.innerHTML = '';
   const mk = (html) => { const c = el('span', 'chip'); c.innerHTML = html; chips.appendChild(c); };
-  mk('<strong>' + fmt(activity.total_events) + '</strong> events in window');
-  mk('<strong>' + fmt(activity.active_days) + '</strong> active days');
+  const since = activity.window_start || 'window start';
+  mk('<strong>' + fmt(activity.total_events) + '</strong> events since ' + since);
+  mk('<strong>' + fmt(activity.active_days) + '</strong> active days in window');
   mk('streak: <strong>' + activity.current_streak_days + '</strong> day' + (activity.current_streak_days === 1 ? '' : 's'));
   if (activity.most_active_weekday) mk('most active: <strong>' + activity.most_active_weekday + '</strong>');
   document.getElementById('activity-note').textContent = activity.window_note;

@@ -82,3 +82,10 @@ def test_cache_roundtrip(tmp_path):
     assert cache.get("k") == {"a": 1}
     cache.ttl_seconds = -1
     assert cache.get("k") is None
+
+
+def test_health_exposes_commit(api, monkeypatch):
+    monkeypatch.setenv("RENDER_GIT_COMMIT", "abc123")
+    resp = api("ok").get("/api/health")
+    assert resp.status_code == 200
+    assert resp.json()["commit"] == "abc123"

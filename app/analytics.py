@@ -88,7 +88,7 @@ def activity_summary(events, now=None):
         "by_type": dict(by_type.most_common()),
         "last_30_days": last_30,
         "window_start": window_start,
-        "window_note": "Based on public events from roughly the last 90 days - the only window GitHub exposes.",
+        "window_note": "Based on public events from roughly the last 90 days (dates in UTC) - the only window GitHub exposes. New pushes can take a few minutes to appear.",
     }
 
 
